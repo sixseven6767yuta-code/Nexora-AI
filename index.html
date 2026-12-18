@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexora AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#191e2b}
+h1{color:#8b83ff;margin:0}
+main{max-width:650px;margin:35px auto;padding:20px}
+.card{background:#1c2231;padding:20px;border-radius:15px;margin:15px 0}
+button{background:#7168ef;color:white;border:0;padding:12px;border-radius:9px;cursor:pointer}
+input{width:100%;padding:14px;border:0;border-radius:9px;margin:10px 0;background:#30384b;color:white}
+#respuesta{white-space:pre-wrap;line-height:1.5}
+footer{text-align:center;color:#9299aa;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ Nexora AI</h1>
+<p>Tu espacio para aprender y crear</p>
+</header>
+<main>
+<div class="card">
+<h2>🤖 Chat Nexora</h2>
+<p>Escribe algo y prueba el chat.</p>
+<input id="pregunta" placeholder="¿En qué puedo ayudarte?">
+<button onclick="responder()">Enviar</button>
+<p id="respuesta"></p>
+</div>
+<div class="card">
+<h2>📚 Ayudante de estudio</h2>
+<p>Organiza tus ideas y aprende cosas nuevas.</p>
+<button onclick="mostrar('estudio')">Probar herramienta</button>
+</div>
+<div class="card">
+<h2>💡 Generador de ideas</h2>
+<p>Encuentra inspiración para tus proyectos.</p>
+<button onclick="mostrar('ideas')">Generar idea</button>
+</div>
+<div class="card">
+<h2>✍️ Asistente de escritura</h2>
+<p>Consejos para mejorar tus textos.</p>
+<button onclick="mostrar('escritura')">Probar herramienta</button>
+</div>
+</main>
+<footer>© 2026 Nexora AI · Proyecto en desarrollo</footer>
+<script>
+function responder(){
+let p=document.getElementById('pregunta').value.trim();
+if(!p){document.getElementById('respuesta').innerText="Escribe una pregunta primero.";return;}
+document.getElementById('respuesta').innerText="¡Hola! Gracias por probar Nexora AI. Tu mensaje fue: "+p+". Esta es una respuesta de demostración. Más adelante podremos conectar una IA real.";
+}
+function mostrar(tipo){
+let textos={
+estudio:"Consejo: divide el tema en partes pequeñas, estudia una por una y repasa con preguntas.",
+ideas:"Idea: crea una página web donde las personas puedan organizar sus tareas y metas.",
+escritura:"Consejo: escribe primero tus ideas principales y después revisa la ortografía y la claridad."
+};
+document.getElementById('respuesta').innerText=textos[tipo];
+}
+</script>
+</body>
+</html>
